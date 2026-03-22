@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loader-ring"></div>
+    <p>Loading 3D Engine…</p>
+  </div>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+    <div id="ui-overlay">
+      <div id="game-header">
+        <h1>3D TIC TAC TOE</h1>
+        <div id="turn-indicator">
+          <span id="current-player" class="player-x">X</span>'s turn
+        </div>
+      </div>
+      <div id="game-status" class="hidden"></div>
+      <div id="bottom-ui">
+        <div id="score-board">
+          <div class="score" id="score-x">
+            <span class="score-label">X</span>
+            <span class="score-value">0</span>
+          </div>
+          <div class="score" id="score-draw">
+            <span class="score-label">Draw</span>
+            <span class="score-value">0</span>
+          </div>
+          <div class="score" id="score-o">
+            <span class="score-label">O</span>
+            <span class="score-value">0</span>
+          </div>
+        </div>
+        <button id="restart-btn" class="hidden">Play Again</button>
+        <div id="controls-hint">Click a cell to play · Drag to rotate · Scroll to zoom</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+/* ============================================
+   3D Tic Tac Toe — Styles
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-x: #00e5ff;
+  --color-o: #ff4081;
+  --color-bg: #0a0a1a;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-text: #e0e0e0;
+  --color-text-dim: rgba(255, 255, 255, 0.4);
+  --glow-x: 0 0 20px rgba(0, 229, 255, 0.5);
+  --glow-o: 0 0 20px rgba(255, 64, 129, 0.5);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  font-family: var(--font);
+  color: var(--color-text);
+}
+
+/* ---- Loading Screen ---- */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--color-bg);
+  transition: opacity 0.5s ease;
+}
+
+#loading-screen p {
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+  letter-spacing: 0.1em;
+}
+
+.loader-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--color-x);
+  border-right-color: var(--color-o);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- UI Overlay ---- */
+#ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+#ui-overlay > * {
+  pointer-events: auto;
+}
+
+/* ---- Header ---- */
+#game-header {
+  text-align: center;
+  pointer-events: none;
+}
+
+#game-header h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--color-x), var(--color-o));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+#turn-indicator {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--color-text-dim);
+  transition: color 0.3s ease;
+}
+
+#current-player {
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+#current-player.player-x {
+  color: var(--color-x);
+  text-shadow: var(--glow-x);
+}
+
+#current-player.player-o {
+  color: var(--color-o);
+  text-shadow: var(--glow-o);
+}
+
+/* ---- Game Status ---- */
+#game-status {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 16px 40px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#game-status.win-x {
+  color: var(--color-x);
+  text-shadow: var(--glow-x);
+  border-color: rgba(0, 229, 255, 0.2);
+}
+
+#game-status.win-o {
+  color: var(--color-o);
+  text-shadow: var(--glow-o);
+  border-color: rgba(255, 64, 129, 0.2);
+}
+
+#game-status.draw {
+  color: var(--color-text);
+}
+
+/* ---- Score Board ---- */
+#score-board {
+  display: flex;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 80px;
+}
+
+.score .score-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#score-x .score-label { color: var(--color-x); }
+#score-o .score-label { color: var(--color-o); }
+#score-draw .score-label { color: var(--color-text-dim); }
+
+.score .score-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* ---- Restart Button ---- */
+#restart-btn {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 14px 48px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--color-x), var(--color-o));
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 24px rgba(0, 229, 255, 0.3);
+}
+
+#restart-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 32px rgba(0, 229, 255, 0.5);
+}
+
+#restart-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---- Controls Hint ---- */
+#controls-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  pointer-events: none;
+}
+
+/* ---- Bottom UI ---- */
+#bottom-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+/* ---- Utility ---- */
+.hidden {
+  display: none !important;
+}
+
+/* ---- Animations ---- */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  #game-header h1 {
+    font-size: 1.1rem;
+  }
+
+  #game-status {
+    font-size: 1.4rem;
+    padding: 12px 24px;
+  }
+
+  .score {
+    padding: 8px 16px;
+    min-width: 60px;
+  }
+
+  .score .score-value {
+    font-size: 1.2rem;
+  }
+}

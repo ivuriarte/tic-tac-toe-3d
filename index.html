@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loader-ring"></div>
+    <p>Loading 3D Engine…</p>
+  </div>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+    <div id="ui-overlay">
+      <div id="game-header">
+        <h1>3D TIC TAC TOE</h1>
+        <div id="turn-indicator">
+          <span id="current-player" class="player-x">X</span>'s turn
+        </div>
+      </div>
+      <div id="game-status" class="hidden"></div>
+      <div id="bottom-ui">
+        <div id="score-board">
+          <div class="score" id="score-x">
+            <span class="score-label">X</span>
+            <span class="score-value">0</span>
+          </div>
+          <div class="score" id="score-draw">
+            <span class="score-label">Draw</span>
+            <span class="score-value">0</span>
+          </div>
+          <div class="score" id="score-o">
+            <span class="score-label">O</span>
+            <span class="score-value">0</span>
+          </div>
+        </div>
+        <button id="restart-btn" class="hidden">Play Again</button>
+        <div id="controls-hint">Click a cell to play · Drag to rotate · Scroll to zoom</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js r162 global build -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.min.js"
+    onerror="document.getElementById('loading-screen').innerHTML='<p style=\'color:#ff4081;text-align:center;padding:2rem\'>Failed to load Three.js from CDN.<br><br>This game needs a local server.<br>Install Node.js from <b>nodejs.org</b>, then run:<br><code style=&quot;background:#222;padding:4px 8px;border-radius:4px&quot;>npx vite</code></p>'">
+  </script>
+  <!-- GSAP 3.12 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+    onerror="console.error('GSAP failed to load')">
+  </script>
+  <!-- Game -->
+  <script src="game.js"></script>
+</body>
+</html>
