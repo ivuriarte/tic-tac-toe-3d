@@ -45,7 +45,9 @@ final class AudioManager {
             try engine.start()
             audioEnabled = true
         } catch {
+            #if DEBUG
             print("AudioManager: engine start failed — \(error)")
+            #endif
             audioEnabled = false
         }
     }
