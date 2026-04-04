@@ -15,7 +15,7 @@
     <p>Loading 3D Engine…</p>
   </div>
   <div id="app">
-    <canvas id="game-canvas"></canvas>
+    <canvas id="game-canvas" role="img" aria-label="3D Tic Tac Toe game board"></canvas>
     <div id="ui-overlay">
       <div id="game-header">
         <h1>3D TIC TAC TOE</h1>
@@ -23,9 +23,9 @@
           <span id="current-player" class="player-x">X</span>'s turn
         </div>
       </div>
-      <div id="game-status" class="hidden"></div>
+      <div id="game-status" class="hidden" aria-live="polite"></div>
       <div id="bottom-ui">
-        <div id="score-board">
+        <div id="score-board" aria-label="Score board">
           <div class="score" id="score-x">
             <span class="score-label">X</span>
             <span class="score-value">0</span>
@@ -39,7 +39,8 @@
             <span class="score-value">0</span>
           </div>
         </div>
-        <button id="restart-btn" class="hidden">Play Again</button>
+        <button id="restart-btn" class="hidden" aria-label="Start a new game">Play Again</button>
+        <button id="mute-btn" aria-label="Toggle sound" aria-pressed="false">🔊</button>
         <div id="controls-hint">Click a cell to play · Drag to rotate · Scroll to zoom</div>
       </div>
     </div>

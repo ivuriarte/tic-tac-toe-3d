@@ -10,6 +10,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { gsap } from 'gsap';
+import { AudioManager } from './AudioManager.js';
 
 // ──────────────────────────────────────
 //  Constants
@@ -38,6 +39,20 @@ let scores        = { X: 0, O: 0, draw: 0 };
 const cellMeshes  = [];
 const pieceMeshes = [];
 let winLineObj    = null;
+let winLineTimeout = null;
+let isResetting   = false;
+const audio       = new AudioManager();
+let audioResumed  = false;
+
+/** Ensure AudioContext is unlocked (call inside user gesture). */
+function ensureAudio() {
+  if (audioResumed) return;
+  audioResumed = true;
+  audio.resume().then(() => {
+    audio.startMusic();
+    audio.startAmbience();
+  }).catch(() => { /* Audio unavailable — continue silently */ });
+}
 
 // ──────────────────────────────────────
 //  DOM
@@ -287,6 +302,7 @@ gsap.to(boardGroup.scale, {
   onComplete: () => {
     loadingScreen.style.opacity = '0';
     setTimeout(() => { loadingScreen.style.display = 'none'; }, 500);
+    audio.playBoardEntrance();
   }
 });
 
@@ -494,9 +510,11 @@ function checkWin() {
 
 function makeMove(index) {
   if (board[index] || gameOver) return;
+  ensureAudio();
 
   board[index] = currentPlayer;
   placePiece(index, currentPlayer);
+  audio.playPlace(currentPlayer);
   cellMeshes[index].material.opacity = 0;
 
   const result = checkWin();
@@ -504,7 +522,8 @@ function makeMove(index) {
     gameOver = true;
     scores[result.winner]++;
     updateScoreUI();
-    setTimeout(() => showWinLine(result.line, result.winner), 300);
+    winLineTimeout = setTimeout(() => showWinLine(result.line, result.winner), 300);
+    audio.playWin(result.winner);
     showStatus(result.winner + ' Wins!', result.winner);
     return;
   }
@@ -513,15 +532,23 @@ function makeMove(index) {
     gameOver = true;
     scores.draw++;
     updateScoreUI();
+    audio.playDraw();
     showStatus("It's a Draw!", 'draw');
     return;
   }
 
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+  audio.playTurnChange(currentPlayer);
   updateTurnUI();
 }
 
 function resetGame() {
+  if (isResetting) return;
+  isResetting = true;
+
+  clearTimeout(winLineTimeout);
+  winLineTimeout = null;
+
   pieceMeshes.forEach(p => {
     gsap.killTweensOf(p.position);
     gsap.killTweensOf(p.rotation);
@@ -532,14 +559,29 @@ function resetGame() {
     gsap.to(piece.position, { y: BOARD_Y + 6, duration: 0.4, delay: i * 0.04, ease: 'power2.in' });
     gsap.to(piece.scale, {
       x: 0, y: 0, z: 0, duration: 0.35, delay: i * 0.04 + 0.1, ease: 'back.in(2)',
-      onComplete: () => boardGroup.remove(piece),
+      onComplete: () => {
+        piece.traverse((child) => {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach(m => m.dispose());
+          }
+        });
+        boardGroup.remove(piece);
+      },
     });
   });
 
   if (winLineObj) {
-    gsap.to(winLineObj.material, {
+    const lineRef = winLineObj;
+    gsap.to(lineRef.material, {
       opacity: 0, duration: 0.3,
-      onComplete: () => { boardGroup.remove(winLineObj); winLineObj = null; }
+      onComplete: () => {
+        if (lineRef.geometry) lineRef.geometry.dispose();
+        if (lineRef.material) lineRef.material.dispose();
+        boardGroup.remove(lineRef);
+        if (winLineObj === lineRef) winLineObj = null;
+      }
     });
   }
 
@@ -566,10 +608,10 @@ function resetGame() {
     gameOver = false;
     cellMeshes.forEach(c => { c.material.opacity = 0; });
     updateTurnUI();
-    gameStatusEl.classList.add('hidden');
     gameStatusEl.className = 'hidden';
     restartBtn.classList.add('hidden');
     turnIndicator.style.display = '';
+    isResetting = false;
   }, 550);
 }
 
@@ -626,7 +668,11 @@ canvas.addEventListener('pointerup', (e) => {
   if (hits.length > 0) makeMove(hits[0].object.userData.index);
 });
 
-restartBtn.addEventListener('click', resetGame);
+restartBtn.addEventListener('click', () => {
+  ensureAudio();
+  audio.playRestart();
+  resetGame();
+});
 
 // ──────────────────────────────────────
 //  Hover
@@ -641,32 +687,49 @@ function updateHover() {
   raycaster.setFromCamera(mouse, camera);
   const hits = raycaster.intersectObjects(cellMeshes);
 
-  if (hoveredCell) {
+  const newHovered = hits.length > 0 && !board[hits[0].object.userData.index]
+    ? hits[0].object
+    : null;
+
+  // Only fade out if leaving a cell
+  if (hoveredCell && hoveredCell !== newHovered) {
     gsap.to(hoveredCell.material, { opacity: 0, duration: 0.15, overwrite: true });
-    hoveredCell = null;
   }
 
-  if (hits.length > 0) {
-    const cell = hits[0].object;
-    if (!board[cell.userData.index]) {
-      hoveredCell = cell;
-      const hc = currentPlayer === 'X' ? COLOR_X : COLOR_O;
-      cell.material.color.copy(hc);
-      cell.material.emissive = hc.clone();
-      cell.material.emissiveIntensity = 0.35;
-      gsap.to(cell.material, { opacity: 0.3, duration: 0.15, overwrite: true });
-      canvas.style.cursor = 'pointer';
-      return;
-    }
+  // Only fade in if entering a new cell
+  if (newHovered && newHovered !== hoveredCell) {
+    const hc = currentPlayer === 'X' ? COLOR_X : COLOR_O;
+    newHovered.material.color.copy(hc);
+    newHovered.material.emissive = hc.clone();
+    newHovered.material.emissiveIntensity = 0.35;
+    gsap.to(newHovered.material, { opacity: 0.3, duration: 0.15, overwrite: true });
+    canvas.style.cursor = 'pointer';
+    audio.playHover();
+  } else if (!newHovered) {
+    canvas.style.cursor = 'default';
   }
-  canvas.style.cursor = 'default';
+
+  hoveredCell = newHovered;
 }
+
+// ──────────────────────────────────────
+//  Mute Button
+// ──────────────────────────────────────
+const muteBtn = document.getElementById('mute-btn');
+function toggleMute() {
+  ensureAudio();
+  const muted = audio.toggleMute();
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+  muteBtn.setAttribute('aria-pressed', String(muted));
+}
+muteBtn.addEventListener('click', toggleMute);
 
 // ──────────────────────────────────────
 //  Keyboard
 // ──────────────────────────────────────
 window.addEventListener('keydown', (e) => {
   if ((e.key === 'r' || e.key === 'R') && gameOver) resetGame();
+  if (e.key === 'm' || e.key === 'M') toggleMute();
 });
 
 // ──────────────────────────────────────
@@ -679,7 +742,7 @@ window.addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
   composer.setSize(w, h);
-  bloomPass.resolution.set(w, h);
+  if (bloomPass?.resolution) bloomPass.resolution.set(w, h);
 });
 
 // ──────────────────────────────────────

@@ -232,6 +232,29 @@ html, body {
   pointer-events: none;
 }
 
+/* ---- Mute Button ---- */
+#mute-btn {
+  font-size: 1.2rem;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--color-text-dim);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  line-height: 1;
+}
+#mute-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+#mute-btn:active {
+  transform: scale(0.95);
+}
+
 /* ---- Bottom UI ---- */
 #bottom-ui {
   display: flex;
