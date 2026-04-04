@@ -1,0 +1,247 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 56;
+    objects = {
+
+        5BC1FF04D7F52196F85FBC31 /* TicTacToe3DApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0154AB398718E3501EC12 /* TicTacToe3DApp.swift */; };
+        C6A5AA1937C362EFE96D3E28 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A8C13525269D9F9FAC9D986 /* ContentView.swift */; };
+        045640C6C032F290195E9CAC /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0AD82B48476398965E8969F /* GameScene.swift */; };
+        658571B9B5836372AEE5466C /* GameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B35C2CB5C726CF7CDF871F /* GameLogic.swift */; };
+        2B73CE41020189A76CF08172 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E43EAAC33F2CACE3C54786 /* AudioManager.swift */; };
+        8C6175E7D4401E660D1F31DF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC3340C45202B29152467289 /* Assets.xcassets */; };
+        71D0154AB398718E3501EC12 /* TicTacToe3DApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToe3DApp.swift; sourceTree = "<group>"; };
+        0A8C13525269D9F9FAC9D986 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+        D0AD82B48476398965E8969F /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+        E0B35C2CB5C726CF7CDF871F /* GameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogic.swift; sourceTree = "<group>"; };
+        63E43EAAC33F2CACE3C54786 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+        CC3340C45202B29152467289 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+        7BCCADA3021C07D12E775CB5 /* TicTacToe3D.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TicTacToe3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        8D3FC6DB5D0827F168A73277 = {
+            isa = PBXGroup;
+            children = (
+                BB02FE6C4678B79B215868AF /* TicTacToe3D */,
+                1BADDC1D73C1A20F347483E1 /* Products */,
+            );
+            sourceTree = "<group>";
+        };
+        BB02FE6C4678B79B215868AF /* TicTacToe3D */ = {
+            isa = PBXGroup;
+            children = (
+                71D0154AB398718E3501EC12 /* TicTacToe3DApp.swift */,
+                0A8C13525269D9F9FAC9D986 /* ContentView.swift */,
+                D0AD82B48476398965E8969F /* GameScene.swift */,
+                E0B35C2CB5C726CF7CDF871F /* GameLogic.swift */,
+                63E43EAAC33F2CACE3C54786 /* AudioManager.swift */,
+                CC3340C45202B29152467289 /* Assets.xcassets */,
+            );
+            path = TicTacToe3D;
+            sourceTree = "<group>";
+        };
+        1BADDC1D73C1A20F347483E1 /* Products */ = {
+            isa = PBXGroup;
+            children = (
+                7BCCADA3021C07D12E775CB5 /* TicTacToe3D.app */,
+            );
+            name = Products;
+            sourceTree = "<group>";
+        };
+        42AEFBAE01D2DFD981F7DA7D /* TicTacToe3D */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = BDB7F46A2332BD863CAE8F76 /* Build configuration list for PBXNativeTarget "TicTacToe3D" */;
+            buildPhases = (
+                F680599402C0D80E245DE801 /* Sources */,
+                781C774F390DF12CD292A30B /* Resources */,
+                6BC9136C2E1B992EF374A2EA /* Frameworks */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            name = TicTacToe3D;
+            productName = TicTacToe3D;
+            productReference = 7BCCADA3021C07D12E775CB5 /* TicTacToe3D.app */;
+            productType = "com.apple.product-type.application";
+        };
+        46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+            isa = PBXProject;
+            attributes = {
+                BuildIndependentTargetsInParallel = 1;
+                LastSwiftUpdateCheck = 1540;
+                LastUpgradeCheck = 1540;
+            };
+            buildConfigurationList = B8DC26C9631EB163173A49E6 /* Build configuration list for PBXProject "TicTacToe3D" */;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (
+                en,
+                Base,
+            );
+            mainGroup = 8D3FC6DB5D0827F168A73277;
+            productRefGroup = 1BADDC1D73C1A20F347483E1 /* Products */;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (
+                42AEFBAE01D2DFD981F7DA7D /* TicTacToe3D */,
+            );
+        };
+        F680599402C0D80E245DE801 /* Sources */ = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                5BC1FF04D7F52196F85FBC31 /* TicTacToe3DApp.swift in Sources */,
+                C6A5AA1937C362EFE96D3E28 /* ContentView.swift in Sources */,
+                045640C6C032F290195E9CAC /* GameScene.swift in Sources */,
+                658571B9B5836372AEE5466C /* GameLogic.swift in Sources */,
+                2B73CE41020189A76CF08172 /* AudioManager.swift in Sources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        781C774F390DF12CD292A30B /* Resources */ = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                8C6175E7D4401E660D1F31DF /* Assets.xcassets in Resources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        6BC9136C2E1B992EF374A2EA /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        6B9700E1BB2F00DFBFBD0140 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+                CLANG_ANALYZER_NONNULL = YES;
+                CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                ENABLE_TESTABILITY = YES;
+                GCC_DYNAMIC_NO_PIC = NO;
+                GCC_OPTIMIZATION_LEVEL = 0;
+                GCC_PREPROCESSOR_DEFINITIONS = (
+                    "DEBUG=1",
+                    "$(inherited)",
+                );
+                GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+                GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+                MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+                ONLY_ACTIVE_ARCH = YES;
+                SDKROOT = iphoneos;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+            name = Debug;
+        };
+        EDEAB3B329DE5A6FC08B339F /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+                CLANG_ANALYZER_NONNULL = YES;
+                CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                ENABLE_NS_ASSERTIONS = NO;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+                GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+                MTL_ENABLE_DEBUG_INFO = NO;
+                SDKROOT = iphoneos;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                VALIDATE_PRODUCT = YES;
+            };
+            name = Release;
+        };
+        526177845A15CD43E607098D /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEVELOPMENT_TEAM = "";
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "3D Tic-Tac-Toe";
+                INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+                INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+                INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                INFOPLIST_KEY_UIStatusBarHidden = YES;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.ivuriarte.tictactoe3d;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SUPPORTS_MACCATALYST = NO;
+                SWIFT_EMIT_LOC_STRINGS = YES;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        E350A6C7C3B72AC8DB8D00AE /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEVELOPMENT_TEAM = "";
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "3D Tic-Tac-Toe";
+                INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+                INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+                INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                INFOPLIST_KEY_UIStatusBarHidden = YES;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.ivuriarte.tictactoe3d;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SUPPORTS_MACCATALYST = NO;
+                SWIFT_EMIT_LOC_STRINGS = YES;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+        B8DC26C9631EB163173A49E6 /* Build configuration list for PBXProject "TicTacToe3D" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                6B9700E1BB2F00DFBFBD0140 /* Debug */,
+                EDEAB3B329DE5A6FC08B339F /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        BDB7F46A2332BD863CAE8F76 /* Build configuration list for PBXNativeTarget "TicTacToe3D" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                526177845A15CD43E607098D /* Debug */,
+                E350A6C7C3B72AC8DB8D00AE /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+    };
+    rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
