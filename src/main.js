@@ -17,8 +17,8 @@ import { AudioManager } from './AudioManager.js';
 // ──────────────────────────────────────
 const COLOR_X      = new THREE.Color(0x00e5ff);
 const COLOR_O      = new THREE.Color(0xff4081);
-const COLOR_BOARD  = new THREE.Color(0x1a1a2e);
-const COLOR_GRID   = new THREE.Color(0x3a3a5c);
+const COLOR_BOARD  = new THREE.Color(0x1a2a52);
+const COLOR_GRID   = new THREE.Color(0x7080c0);
 const CELL_SIZE    = 2;
 const GAP          = 0.25;
 const BOARD_Y      = 0;
@@ -222,7 +222,8 @@ function buildBoard() {
   // Base platform
   const baseGeo = new THREE.BoxGeometry(totalSize + 0.6, 0.12, totalSize + 0.6);
   const baseMat = new THREE.MeshStandardMaterial({
-    color: COLOR_BOARD, metalness: 0.75, roughness: 0.25,
+    color: COLOR_BOARD, emissive: 0x0d1a3a, emissiveIntensity: 0.9,
+    metalness: 0.75, roughness: 0.25,
   });
   const base = new THREE.Mesh(baseGeo, baseMat);
   base.position.y = BOARD_Y - 0.12;
@@ -231,7 +232,7 @@ function buildBoard() {
   // Glowing edge
   const edgeGeo = new THREE.BoxGeometry(totalSize + 0.7, 0.04, totalSize + 0.7);
   const edgeMat = new THREE.MeshStandardMaterial({
-    color: 0x2a2a4a, emissive: 0x2a2a4a, emissiveIntensity: 0.4,
+    color: 0x5a6abf, emissive: 0x5a6abf, emissiveIntensity: 1.5,
     metalness: 1, roughness: 0,
   });
   const edge = new THREE.Mesh(edgeGeo, edgeMat);
@@ -241,7 +242,7 @@ function buildBoard() {
   // Grid lines
   const gridMat = new THREE.MeshStandardMaterial({
     color: COLOR_GRID, metalness: 0.9, roughness: 0.1,
-    emissive: COLOR_GRID, emissiveIntensity: 0.2,
+    emissive: COLOR_GRID, emissiveIntensity: 1.8,
   });
 
   for (let i = 1; i <= 2; i++) {
