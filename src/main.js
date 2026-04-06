@@ -85,8 +85,34 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0a0a1a);
 scene.fog = new THREE.FogExp2(0x0a0a1a, 0.018);
 
+// ──────────────────────────────────────
+//  Adaptive Camera — auto-fits the board to any screen size / aspect ratio
+// ──────────────────────────────────────
+/**
+ * Calculate the vertical FOV (degrees) needed so the board is always fully
+ * visible in the horizontal direction on narrow (portrait) screens.
+ * On landscape screens the standard 45° FOV is used.
+ */
+function calcAdaptiveFov(aspect) {
+  if (aspect >= 1.0) return 45; // landscape / square — use standard FOV
+
+  // Half-width the camera must see: board half-extent + padding
+  const BOARD_HALF_EXTENT = (CELL_SIZE * 3 + GAP * 2) / 2 + 0.8;
+  // Distance from camera origin to board plane (camera sits at y=10, z=13)
+  const CAM_DIST = Math.sqrt(10 * 10 + 13 * 13); // ≈ 16.4
+
+  // Derive hFOV from required extent, then convert to vFOV via aspect
+  const hHalfRad = Math.atan(BOARD_HALF_EXTENT / CAM_DIST);
+  const vHalfRad = Math.atan(Math.tan(hHalfRad) / aspect);
+  const vFov = THREE.MathUtils.radToDeg(vHalfRad) * 2;
+  return Math.min(vFov, 80); // hard-cap to avoid excessive fisheye on extreme ratios
+}
+
 const camera = new THREE.PerspectiveCamera(
-  45, window.innerWidth / window.innerHeight, 0.1, 200
+  calcAdaptiveFov(window.innerWidth / window.innerHeight),
+  window.innerWidth / window.innerHeight,
+  0.1,
+  200
 );
 camera.position.set(0, 10, 13);
 camera.lookAt(0, 0, 0);
@@ -725,6 +751,14 @@ function toggleMute() {
 }
 muteBtn.addEventListener('click', toggleMute);
 
+// Set controls hint based on input method (touch vs mouse)
+const controlsHintEl = document.getElementById('controls-hint');
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+  controlsHintEl.textContent = 'Tap a cell to play · Drag to rotate · Pinch to zoom';
+} else {
+  controlsHintEl.textContent = 'Click a cell to play · Drag to rotate · Scroll to zoom';
+}
+
 // ──────────────────────────────────────
 //  Keyboard
 // ──────────────────────────────────────
@@ -734,17 +768,29 @@ window.addEventListener('keydown', (e) => {
 });
 
 // ──────────────────────────────────────
-//  Resize
+//  Resize — keeps renderer + camera in sync on every screen-size change
+//  (orientation flip, keyboard appearing on Android, etc.)
 // ──────────────────────────────────────
-window.addEventListener('resize', () => {
+function onResize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  camera.aspect = w / h;
+  const aspect = w / h;
+
+  camera.aspect = aspect;
+  camera.fov    = calcAdaptiveFov(aspect);
   camera.updateProjectionMatrix();
+
   renderer.setSize(w, h);
   composer.setSize(w, h);
   if (bloomPass?.resolution) bloomPass.resolution.set(w, h);
-});
+
+  // Loosen orbit range on portrait so users can zoom out far enough
+  controls.minDistance = aspect < 1 ? 10 : 8;
+  controls.maxDistance = aspect < 1 ? 30 : 25;
+}
+window.addEventListener('resize', onResize);
+// Android fires orientationchange separately from resize
+window.addEventListener('orientationchange', () => { setTimeout(onResize, 200); });
 
 // ──────────────────────────────────────
 //  Main Loop
